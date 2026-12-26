@@ -154,7 +154,6 @@ input:focus,textarea:focus{outline:none;background:rgba(255,255,255,.85);box-sha
 .btn:focus-visible,.step button:focus-visible,.lnk:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .done{margin-top:26px}
 .done[hidden]{display:none}
-.done blockquote{margin:18px 0;padding:16px 18px;border:1px dashed var(--line);background:rgba(255,255,255,.4);text-align:left;font-style:italic;white-space:pre-wrap;font-size:16.5px}
 .small{font-size:15px;color:var(--soft);font-style:italic}
 .regards{margin:40px 0 0}
 .regards .pre{font-size:19px}
@@ -365,14 +364,10 @@ html.locked .music{opacity:0;pointer-events:none}
 
     <div class="done" id="done" hidden tabindex="-1">
       <h2 id="thx">Faleminderit!</h2>
-      <p class="sub" id="thxSub"></p>
-      <blockquote id="preview"></blockquote>
+      <p class="sub" id="thxSub">Konfirmimi juaj është dërguar me sukses. Mezi presim t’ju shohim!</p>
       <div class="btns">
-        <a class="btn dark" id="wa" target="_blank" rel="noopener" href="https://wa.me/">Dërgo në WhatsApp</a>
-        <button class="btn" type="button" id="copy">Kopjo mesazhin</button>
         <button class="btn" type="button" id="edit">Ndrysho përgjigjen</button>
       </div>
-      <p class="small" id="copied" aria-live="polite" style="margin-top:12px"></p>
     </div>
 
     <div class="regards">
@@ -390,11 +385,7 @@ html.locked .music{opacity:0;pointer-events:none}
 
 <script>
 {
-  // WhatsApp number for replies, international format without + (e.g. "38344123456"). Empty = guest picks the contact.
-  const PHONE = "";
-  const COUPLE = "Djellon & Egzona";
   const WEDDING = new Date(2027,7,7,19,0,0);
-  const WHEN = "më 7 gusht 2027";
 
   const $ = id => document.getElementById(id);
   const stage=$('stage'),seal=$('seal'),cover=$('cover'),root=document.documentElement;
@@ -566,7 +557,6 @@ html.locked .music{opacity:0;pointer-events:none}
     finally{clearTimeout(timer)}
   }
 
-  let text='';
   form.addEventListener('submit',async e=>{
     e.preventDefault();
     if(send.disabled)return;
@@ -584,28 +574,12 @@ html.locked .music{opacity:0;pointer-events:none}
     const problem=await deliver(name,att()==='po',n,msg);
     send.disabled=false;send.textContent='Dërgo konfirmimin';
     if(problem){err.textContent=problem;save();return}   // key kept: trying again never stores it twice
+    // only reached when the server answered {ok:true}
     submissionKey=null;
-
-    if(att()==='po'){
-      text=`Përshëndetje ${COUPLE}!\nJam ${name} dhe me gëzim konfirmoj pjesëmarrjen në dasmën tuaj ${WHEN}.\nNumri i personave: ${n}`;
-      $('thx').textContent=`Faleminderit, ${name}!`;
-      $('thxSub').textContent='Mezi presim t’ju shohim. Dërgojani konfirmimin me një prekje:';
-    }else{
-      text=`Përshëndetje ${COUPLE}!\nJam ${name}. Fatkeqësisht nuk do të mund të vij në dasmën tuaj ${WHEN}, por ju uroj nga zemra një jetë plot dashuri.`;
-      $('thx').textContent=`Faleminderit, ${name}`;
-      $('thxSub').textContent='Do t’ju mungojmë. Dërgojani përgjigjen me një prekje:';
-    }
-    if(msg)text+=`\n\n${msg}`;
-    $('preview').textContent=text;
-    $('wa').href=`https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
-    $('copied').textContent='';
+    $('thx').textContent=`Faleminderit, ${name}!`;
     form.hidden=true;done.hidden=false;done.focus();save();
   });
   $('edit').addEventListener('click',()=>{done.hidden=true;form.hidden=false;$('fName').focus()});
-  $('copy').addEventListener('click',async()=>{
-    try{await navigator.clipboard.writeText(text);$('copied').textContent='Mesazhi u kopjua. Ngjiteni në çdo aplikacion.'}
-    catch(e){const r=document.createRange();r.selectNodeContents($('preview'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('copied').textContent='Mesazhi u përzgjodh. Kopjojeni dhe dërgojeni.'}
-  });
 }
 </script>
 </body>
