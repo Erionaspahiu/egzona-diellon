@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ftesë dasme · Diellon &amp; Egzona</title>
+<!-- share preview -->
+<meta name="description" content="Ju ftojmë në dasmën e Diellonit dhe Egzonës – e shtunë, 7 gusht 2027, ora 19:00, Restorant Leoni Palace.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://egzona-diellon.ftesa.store/">
+<meta property="og:title" content="Ftesë dasme · Diellon &amp; Egzona">
+<meta property="og:description" content="E shtunë, 7 gusht 2027 · ora 19:00 · Restorant Leoni Palace">
+<meta property="og:image" content="https://egzona-diellon.ftesa.store/outside.jpg">
+<meta property="og:image:width" content="960">
+<meta property="og:image:height" content="960">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="outside.jpg">
 <link rel="preload" as="image" href="inside.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +33,7 @@ html.locked{overflow:hidden}
 .stage{position:fixed;inset:0;z-index:10;display:grid;place-items:center;align-content:center;gap:4px;padding:16px;overflow:hidden;
   background:radial-gradient(ellipse at 50% 55%,#f3e9dc 0%,#ede0cf 60%,#e2d2bd 100%);transition:opacity 1.2s ease,visibility 0s 1.2s}
 .stage.gone{opacity:0;visibility:hidden;pointer-events:none}
-.env{position:relative;justify-self:unsafe center;width:min(112vw,66vh,760px);aspect-ratio:1;margin-top:min(26vh,34vw);perspective:1600px;transition:transform 1.4s cubic-bezier(.5,0,.2,1)}
+.env{--w:min(112vw,66vh,760px);position:relative;justify-self:start;width:var(--w);height:var(--w);margin-left:calc((100% - var(--w)) / 2);aspect-ratio:1;margin-top:min(26vh,34vw);perspective:1600px;transition:transform 1.4s cubic-bezier(.5,0,.2,1)}
 .env>*{position:absolute}
 .env .bg{inset:0;background:url(outside.jpg) 0 0/100% 100%;-webkit-mask:radial-gradient(closest-side,#000 82%,transparent 100%);mask:radial-gradient(closest-side,#000 82%,transparent 100%);z-index:0}
 .env .back{left:6.46%;top:18.54%;width:87.4%;height:66.4%;z-index:1;background:var(--grain),linear-gradient(180deg,#ddcfb8,#eadfcc 45%,#f1e8d9);box-shadow:inset 0 14px 26px rgba(90,70,40,.25)}
@@ -134,6 +144,7 @@ input:focus,textarea:focus{outline:none;background:rgba(255,255,255,.85);box-sha
 .btn:hover{background:rgba(217,196,148,.35)}
 .btn.dark{background:#3a3327;color:#f4efe5;border-color:#3a3327}
 .btn.dark:hover{background:#4b4334}
+.btn:disabled{opacity:.7;cursor:wait}
 .btn:focus-visible,.step button:focus-visible,.lnk:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .done{margin-top:26px}
 .done[hidden]{display:none}
@@ -155,6 +166,23 @@ input:focus,textarea:focus{outline:none;background:rgba(255,255,255,.85);box-sha
 .down{position:fixed;left:50%;bottom:14px;z-index:5;width:54px;height:54px;margin-left:-27px;display:grid;place-items:center;border-radius:50%;color:var(--gold2);background:rgba(22,21,15,.55);border:1px solid rgba(217,196,148,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 6px 18px rgba(0,0,0,.4);transition:opacity .5s,transform .5s}
 .down svg{width:28px;height:28px}
 .down.hide,html.locked .down{opacity:0;transform:translateY(20px);pointer-events:none}
+/* ---------- share ---------- */
+.btn svg{width:18px;height:18px;margin-right:8px;flex:none}
+.shares{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:16px auto 0;max-width:460px;width:100%}
+.shares[hidden]{display:none}
+.shares a,.shares button{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.45);color:var(--ink);font:500 16px "Cormorant Garamond",serif;text-decoration:none;cursor:pointer}
+.shares a:hover,.shares button:hover{background:rgba(217,196,148,.35)}
+.shares a:focus-visible,.shares button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.shared{min-height:1.3em;margin:8px 0 0}
+/* ---------- music ---------- */
+.music{position:fixed;right:14px;bottom:14px;z-index:6;width:46px;height:46px;padding:0;display:grid;place-items:center;border-radius:50%;color:var(--gold2);background:rgba(22,21,15,.55);border:1px solid rgba(217,196,148,.5);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:0 6px 18px rgba(0,0,0,.4);cursor:pointer;transition:opacity .5s}
+.music svg{width:22px;height:22px;animation:beat 1.6s ease-in-out infinite}
+.music.off svg{animation:none;opacity:.7}
+.music.off::after{content:"";position:absolute;width:26px;height:1.5px;background:var(--gold2);transform:rotate(-45deg)}
+.music[hidden]{display:none}
+.music:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+html.locked .music{opacity:0;pointer-events:none}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 @media(min-width:601px){.prog li{padding-bottom:26px}.venue{padding:30px 18px 20px}.det .grp+.grp{margin-top:44px}}
 @media(max-width:600px){.deco.bl,.deco.br{opacity:.45}.date .day{font-size:48px}.prog time{font-size:25px}.prog li{grid-template-columns:4.4em 16px minmax(0,1fr);gap:10px}.prog li:not(:last-child)::after{left:calc(4.4em + 10px + 7.5px)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01s!important;transition-delay:0s!important;animation:none!important}}
@@ -251,7 +279,20 @@ input:focus,textarea:focus{outline:none;background:rgba(255,255,255,.85);box-sha
     <div class="btns">
       <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Dasma+e+Diellonit+%26+Egzon%C3%ABs&amp;dates=20270807T190000/20270807T235900&amp;details=Pritja+e+t%C3%AB+ftuarve+19%3A00%E2%80%9320%3A00%2C+vallja+e+par%C3%AB+rreth+or%C3%ABs+20%3A30&amp;location=Restorant+Leoni+Palace">Shto në kalendar</a>
       <a class="btn" href="#rsvp-card">Konfirmo pjesëmarrjen</a>
+      <button class="btn" type="button" id="shareBtn" aria-expanded="false" aria-controls="shareMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>Shpërndaje ftesën</button>
     </div>
+    <div class="shares" id="shareMenu" hidden>
+      <a id="shWa" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="shVi" target="_blank" rel="noopener">Viber</a>
+      <a id="shMs" target="_blank" rel="noopener">Messenger</a>
+      <a id="shFb" target="_blank" rel="noopener">Facebook</a>
+      <a id="shTg" target="_blank" rel="noopener">Telegram</a>
+      <a id="shX" target="_blank" rel="noopener">X</a>
+      <a id="shSms">SMS</a>
+      <a id="shMail">Email</a>
+      <button type="button" id="shCopy">Kopjo linkun</button>
+    </div>
+    <p class="small shared" id="shared" aria-live="polite"></p>
     <a class="next" href="#det" aria-label="Vazhdoni te programi">Programi<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6 6-6"/><path d="M6 12l6 6 6-6"/></svg></a>
   </article>
 
@@ -291,7 +332,7 @@ input:focus,textarea:focus{outline:none;background:rgba(255,255,255,.85);box-sha
     <form id="form" novalidate>
       <div>
         <label class="f" for="fName">Emri dhe mbiemri</label>
-        <input type="text" id="fName" autocomplete="name" placeholder="p.sh. Arta Krasniqi">
+        <input type="text" id="fName" autocomplete="name" maxlength="80" placeholder="p.sh. Arta Krasniqi">
       </div>
       <fieldset>
         <legend>A do të na bashkoheni?</legend>
@@ -310,10 +351,10 @@ input:focus,textarea:focus{outline:none;background:rgba(255,255,255,.85);box-sha
       </div>
       <div>
         <label class="f" for="fMsg">Urime ose mesazh për çiftin <span class="small">(opsionale)</span></label>
-        <textarea id="fMsg" rows="3"></textarea>
+        <textarea id="fMsg" rows="3" maxlength="450"></textarea>
       </div>
       <p class="err" id="err" aria-live="polite"></p>
-      <div class="btns"><button class="btn dark" type="submit">Dërgo konfirmimin</button></div>
+      <div class="btns"><button class="btn dark" type="submit" id="send">Dërgo konfirmimin</button></div>
     </form>
 
     <div class="done" id="done" hidden tabindex="-1">
@@ -337,6 +378,8 @@ input:focus,textarea:focus{outline:none;background:rgba(255,255,255,.85);box-sha
 </div>
   <button class="again" id="again">Mbyll ftesën përsëri</button>
 </main>
+<audio id="song" src="love-story.mp3" preload="auto" loop playsinline></audio>
+<button class="music off" id="musicBtn" type="button" aria-label="Luaj muzikën" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></button>
 <a class="down hide" id="down" href="#card" aria-label="Vazhdoni poshtë"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l6 6 6-6"/><path d="M6 12l6 6 6-6"/></svg></a>
 
 <script>
@@ -360,6 +403,7 @@ input:focus,textarea:focus{outline:none;background:rgba(255,255,255,.85);box-sha
   // seal pressed -> flap lifts -> card slides out -> envelope fades into the invitation
   function open(){
     if(stage.classList.contains('s1'))return;
+    startMusic(); // inside the tap itself, otherwise phones block the sound
     const T=quick?[0,0,0,0,0]:[0,350,1650,3500,4300];
     const steps=[()=>stage.classList.add('s1'),()=>stage.classList.add('s2'),()=>stage.classList.add('s3'),()=>stage.classList.add('s4'),
       ()=>{stage.classList.add('gone');root.classList.remove('locked');watch();cover.focus({preventScroll:true});setTimeout(arrow,400)}];
@@ -370,6 +414,7 @@ input:focus,textarea:focus{outline:none;background:rgba(255,255,255,.85);box-sha
     window.scrollTo({top:0});
     root.classList.add('locked');
     stage.className='stage';
+    stopMusic();
     arrow();
     seal.focus({preventScroll:true});
   }
@@ -387,6 +432,63 @@ input:focus,textarea:focus{outline:none;background:rgba(255,255,255,.85);box-sha
     const t=document.querySelector(a.getAttribute('href'));if(!t)return;
     e.preventDefault();t.scrollIntoView({behavior:quick?'auto':'smooth',block:'start'});
   }));
+  // share: on phones the system share sheet (every installed app: WhatsApp, Instagram,
+  // Viber, Messenger, SMS...); elsewhere, or if it is missing, the list of platforms
+  const LINK=location.origin+location.pathname;
+  const SHARE_TITLE='Ftesë dasme · Diellon & Egzona';
+  const SHARE_TEXT='Ju ftojmë në dasmën e Diellonit dhe Egzonës – e shtunë, 7 gusht 2027, ora 19:00, Restorant Leoni Palace.';
+  const enc=encodeURIComponent,both=enc(SHARE_TEXT+' '+LINK);
+  $('shWa').href='https://wa.me/?text='+both;
+  $('shVi').href='viber://forward?text='+both;
+  $('shMs').href=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)?'fb-messenger://share/?link='+enc(LINK):'https://www.facebook.com/sharer/sharer.php?u='+enc(LINK);
+  $('shFb').href='https://www.facebook.com/sharer/sharer.php?u='+enc(LINK);
+  $('shTg').href='https://t.me/share/url?url='+enc(LINK)+'&text='+enc(SHARE_TEXT);
+  $('shX').href='https://twitter.com/intent/tweet?text='+enc(SHARE_TEXT)+'&url='+enc(LINK);
+  $('shSms').href='sms:?&body='+both;
+  $('shMail').href='mailto:?subject='+enc(SHARE_TITLE)+'&body='+both;
+  const shareMenu=$('shareMenu'),shareBtn=$('shareBtn'),shared=$('shared');
+  const toggleMenu=show=>{shareMenu.hidden=!show;shareBtn.setAttribute('aria-expanded',String(show))};
+  shareBtn.addEventListener('click',async()=>{
+    shared.textContent='';
+    if(navigator.share){
+      try{await navigator.share({title:SHARE_TITLE,text:SHARE_TEXT,url:LINK});return}
+      catch(e){if(e&&e.name==='AbortError')return}   // guest closed the sheet
+    }
+    toggleMenu(shareMenu.hidden);
+  });
+  $('shCopy').addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText(LINK);shared.textContent='Linku u kopjua. Ngjiteni ku të doni (Instagram, Messenger, SMS…).'}
+    catch(e){window.prompt('Kopjoni linkun e ftesës:',LINK)}
+  });
+
+  // background music (Love Story, Indila): starts with the seal tap, fades in, loops;
+  // the round button bottom-right pauses / resumes it
+  const song=$('song'),mb=$('musicBtn'),VOL=.6;
+  let fadeT,wanted=false,resumeOnShow=false;
+  function fade(to,ms,done){
+    clearInterval(fadeT);const from=song.volume,steps=25;let i=0;
+    fadeT=setInterval(()=>{i++;song.volume=Math.max(0,Math.min(1,from+(to-from)*i/steps));if(i>=steps){clearInterval(fadeT);done&&done()}},ms/steps);
+  }
+  function setBtn(){
+    const on=!song.paused;
+    mb.classList.toggle('off',!on);mb.setAttribute('aria-pressed',String(on));
+    mb.setAttribute('aria-label',on?'Ndalo muzikën':'Luaj muzikën');
+  }
+  function startMusic(){
+    wanted=true;song.volume=0;
+    let p;try{p=song.play()}catch(e){p=Promise.reject(e)}
+    Promise.resolve(p).then(()=>{fade(VOL,1500);setBtn()}).catch(setBtn);
+  }
+  function stopMusic(){wanted=false;fade(0,800,()=>{song.pause();setBtn()})}
+  song.addEventListener('play',setBtn);song.addEventListener('pause',setBtn);
+  song.addEventListener('error',()=>{mb.hidden=true});
+  mb.addEventListener('click',()=>song.paused?startMusic():stopMusic());
+  // pause while the phone screen / tab is hidden, continue when the guest comes back
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){resumeOnShow=!song.paused;if(resumeOnShow)song.pause()}
+    else if(resumeOnShow&&wanted){resumeOnShow=false;Promise.resolve(song.play()).catch(setBtn)}
+  });
+
   seal.addEventListener('click',open);
   $('again').addEventListener('click',close);
 
@@ -402,30 +504,82 @@ input:focus,textarea:focus{outline:none;background:rgba(255,255,255,.85);box-sha
   tick();setInterval(tick,1000);
 
   // reply form
-  const form=$('form'),yes=$('yes'),num=$('num'),err=$('err'),done=$('done');
+  // Every answer is saved in Supabase and emailed to the family by the Edge Function
+  // submit-egzona-wedding-rsvp. No key or password belongs here.
+  const RSVP_ENDPOINT='https://tehklzajxmowfhclzhnz.supabase.co/functions/v1/submit-egzona-wedding-rsvp';
+  const MAX_GUESTS=10;
+  const form=$('form'),yes=$('yes'),num=$('num'),err=$('err'),done=$('done'),send=$('send');
   let n=1;
+  // Submission key: the SAME key when a failed or timed-out send is tried again (the
+  // server then never stores it twice); a NEW key once the answer changes or was saved.
+  let submissionKey=null;
+  const newKey=()=>{submissionKey=null};
+  const uuid=()=>crypto.randomUUID?crypto.randomUUID():
+    '10000000-1000-4000-8000-100000000000'.replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
+  const GABIME={
+    full_name:'Ju lutemi shkruani emrin dhe mbiemrin (2–80 shkronja).',
+    guest_count:'Numri i personave duhet të jetë nga 1 deri në 10.',
+    message:'Mesazhi është shumë i gjatë (deri në 450 shkronja).',
+    rate_limited:'Keni dërguar shumë konfirmime për pak kohë. Ju lutemi provoni përsëri pas disa minutash.',
+    network:'Konfirmimi nuk u dërgua. Ju lutemi kontrolloni lidhjen me internetin dhe provoni përsëri.',
+    server:'Konfirmimi nuk u dërgua për shkak të një problemi teknik. Ju lutemi provoni përsëri pas pak.'
+  };
   const KEY='ftesa-rsvp-diellon-egzona';
   const store={get(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}},set(v){try{localStorage.setItem(KEY,JSON.stringify(v))}catch(e){}}};
   const att=()=>form.querySelector('input[name=att]:checked')?.value||'';
   function sync(){yes.hidden=att()!=='po';num.textContent=n}
-  form.addEventListener('change',()=>{sync();save()});
-  $('minus').addEventListener('click',()=>{n=Math.max(1,n-1);sync();save()});
-  $('plus').addEventListener('click',()=>{n=Math.min(10,n+1);sync();save()});
-  function save(){store.set({name:$('fName').value,att:att(),n,msg:$('fMsg').value})}
-  $('fName').addEventListener('input',save);$('fMsg').addEventListener('input',save);
+  form.addEventListener('change',()=>{newKey();sync();save()});
+  $('minus').addEventListener('click',()=>{const o=n;n=Math.max(1,n-1);if(n!==o)newKey();sync();save()});
+  $('plus').addEventListener('click',()=>{const o=n;n=Math.min(MAX_GUESTS,n+1);if(n!==o)newKey();sync();save()});
+  function save(){store.set({name:$('fName').value,att:att(),n,msg:$('fMsg').value,key:submissionKey})}
+  $('fName').addEventListener('input',()=>{newKey();save()});$('fMsg').addEventListener('input',()=>{newKey();save()});
   const saved=store.get();
-  if(saved){$('fName').value=saved.name||'';$('fMsg').value=saved.msg||'';n=saved.n||1;
+  if(saved){$('fName').value=saved.name||'';$('fMsg').value=saved.msg||'';n=Math.min(MAX_GUESTS,Math.max(1,parseInt(saved.n,10)||1));
+    // a send that failed before a reload is retried with the same key
+    if(typeof saved.key==='string'&&/^[0-9a-f-]{36}$/i.test(saved.key))submissionKey=saved.key;
     if(saved.att){const r=form.querySelector(`input[name=att][value="${saved.att==='jo'?'jo':'po'}"]`);if(r)r.checked=true}}
   sync();
 
+  // Sends the answer; returns null when it was saved, otherwise the error text.
+  async function deliver(name,attending,guests,msg){
+    const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),25000);
+    try{
+      const r=await fetch(RSVP_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,
+        body:JSON.stringify({submission_key:submissionKey,full_name:name,attending,guest_count:attending?guests:0,message:msg||null})});
+      const data=await r.json().catch(()=>({}));
+      if(r.ok&&data.ok===true)return null;
+      if(r.status===429)return GABIME.rate_limited;
+      if(r.status===409){newKey();return GABIME.server}   // key already used for another answer
+      if(r.status===400&&data.fields){
+        const f=Object.keys(data.fields).find(k=>GABIME[k]);
+        if(f==='full_name')$('fName').focus();
+        return f?GABIME[f]:GABIME.server;
+      }
+      return GABIME.server;
+    }catch(e){return GABIME.network}
+    finally{clearTimeout(timer)}
+  }
+
   let text='';
-  form.addEventListener('submit',e=>{
+  form.addEventListener('submit',async e=>{
     e.preventDefault();
-    const name=$('fName').value.trim();
+    if(send.disabled)return;
+    const name=$('fName').value.replace(/\s+/g,' ').trim();
     if(!name){err.textContent='Ju lutemi shkruani emrin tuaj.';$('fName').focus();return}
+    if(name.length<2||name.length>80){err.textContent=GABIME.full_name;$('fName').focus();return}
     if(!att()){err.textContent='Ju lutemi zgjidhni nëse do të vini.';return}
-    err.textContent='';
     const msg=$('fMsg').value.trim();
+    if(msg.length>450){err.textContent=GABIME.message;$('fMsg').focus();return}
+    err.textContent='';
+
+    if(!submissionKey)submissionKey=uuid();
+    save();
+    send.disabled=true;send.textContent='Duke dërguar…';
+    const problem=await deliver(name,att()==='po',n,msg);
+    send.disabled=false;send.textContent='Dërgo konfirmimin';
+    if(problem){err.textContent=problem;save();return}   // key kept: trying again never stores it twice
+    submissionKey=null;
+
     if(att()==='po'){
       text=`Përshëndetje ${COUPLE}!\nJam ${name} dhe me gëzim konfirmoj pjesëmarrjen në dasmën tuaj ${WHEN}.\nNumri i personave: ${n}`;
       $('thx').textContent=`Faleminderit, ${name}!`;

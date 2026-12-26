@@ -1,0 +1,19 @@
+# Supabase CLI configuration for the Egzona & Diellon WEDDING RSVP functions only.
+# The Supabase project (tehklzajxmowfhclzhnz, "Orhidea Uranik Wedding") is
+# shared with other invitations (Orhidea & Uranik, Egzona's Kanagjegji):
+#   * deploy ONLY by explicit function name:
+#       npx supabase functions deploy submit-egzona-wedding-rsvp --project-ref tehklzajxmowfhclzhnz
+#       npx supabase functions deploy retry-egzona-wedding-rsvp-notifications --project-ref tehklzajxmowfhclzhnz
+#   * never run `supabase db push`, `db reset` or `functions deploy` without a name from this repo;
+#   * apply SQL only with supabase/sql/egzona_wedding_rsvp_setup.sql in the SQL Editor.
+project_id = "egzona-diellon-dasma"
+
+[functions.submit-egzona-wedding-rsvp]
+# Public invitation: guests have no Supabase session. The function does its
+# own checks (origin allowlist, validation, rate limiting).
+verify_jwt = false
+
+[functions.retry-egzona-wedding-rsvp-notifications]
+# Not for browsers. Protected by EGZONA_WEDDING_RSVP_RETRY_TOKEN, not a Supabase JWT
+# (anon keys are public).
+verify_jwt = false
