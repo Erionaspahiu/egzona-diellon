@@ -576,7 +576,9 @@ html.locked .music{opacity:0;pointer-events:none}
     if(problem){err.textContent=problem;save();return}   // key kept: trying again never stores it twice
     // only reached when the server answered {ok:true}
     submissionKey=null;
-    $('thx').textContent=`Faleminderit, ${name}!`;
+    const yes=att()==='po';
+    $('thx').textContent=yes?`Faleminderit, ${name}!`:`Faleminderit për përgjigjen, ${name}!`;
+    $('thxSub').textContent=yes?'Konfirmimi juaj është dërguar me sukses. Mezi presim t’ju shohim!':'Përgjigjja juaj është dërguar me sukses.';
     form.hidden=true;done.hidden=false;done.focus();save();
   });
   $('edit').addEventListener('click',()=>{done.hidden=true;form.hidden=false;$('fName').focus()});
