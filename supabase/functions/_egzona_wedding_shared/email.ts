@@ -19,7 +19,7 @@ export type SendResult =
 
 export type EmailSender = (cfg: EmailConfig, rsvp: StoredRsvp) => Promise<SendResult>;
 
-const TITLE = "Konfirmim i ri për dasmën e Egzonës dhe Djellonit";
+const TITLE = "Konfirmim i ri për dasmën e Djellonit dhe Egzonës";
 
 export function escapeHtml(s: string): string {
   return s

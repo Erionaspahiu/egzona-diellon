@@ -99,7 +99,7 @@ export function loadConfig(get: EnvGetter = denoEnv): Config {
         port: int(get, "EGZONA_WEDDING_SMTP_PORT", 465, 1, 65535),
         username: user,
         password: pass,
-        fromName: get("EGZONA_WEDDING_EMAIL_FROM_NAME") || "Dasma e Egzonës dhe Djellonit",
+        fromName: get("EGZONA_WEDDING_EMAIL_FROM_NAME") || "Dasma e Djellonit dhe Egzonës",
         to: to.recipients,
       };
     }
