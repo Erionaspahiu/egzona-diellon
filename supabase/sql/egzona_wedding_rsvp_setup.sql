@@ -1,5 +1,5 @@
 -- =============================================================================
--- Egzona & Diellon WEDDING: RSVP setup for the Edge Functions
+-- Egzona & Djellon WEDDING: RSVP setup for the Edge Functions
 --   submit-egzona-wedding-rsvp              (public form endpoint)
 --   retry-egzona-wedding-rsvp-notifications (admin-only, manual email retries)
 --
@@ -150,7 +150,7 @@ create table if not exists public.egzona_wedding_rsvps (
 );
 
 comment on table public.egzona_wedding_rsvps is
-  'RSVPs of the Egzona & Diellon wedding invitation (egzona-diellon.ftesa.store). Written only by the Edge Function submit-egzona-wedding-rsvp through egzona_wedding_rsvp_submit.';
+  'RSVPs of the Egzona & Djellon wedding invitation (egzona-diellon.ftesa.store). Written only by the Edge Function submit-egzona-wedding-rsvp through egzona_wedding_rsvp_submit.';
 
 -- RLS on, no policies: nobody but service_role (BYPASSRLS) can see rows.
 alter table public.egzona_wedding_rsvps enable row level security;

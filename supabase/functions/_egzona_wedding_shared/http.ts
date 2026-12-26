@@ -1,4 +1,4 @@
-// HTTP helpers shared by the Egzona & Diellon wedding RSVP functions.
+// HTTP helpers shared by the Egzona & Djellon wedding RSVP functions.
 
 export function json(
   status: number,

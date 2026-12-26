@@ -1,4 +1,4 @@
-// Configuration for the Egzona & Diellon wedding RSVP Edge Functions.
+// Configuration for the Egzona & Djellon wedding RSVP Edge Functions.
 //
 // Every secret is EGZONA_WEDDING_-prefixed: Supabase secrets are shared by all
 // functions of the project, which also serves other invitations (Orhidea &
@@ -99,7 +99,7 @@ export function loadConfig(get: EnvGetter = denoEnv): Config {
         port: int(get, "EGZONA_WEDDING_SMTP_PORT", 465, 1, 65535),
         username: user,
         password: pass,
-        fromName: get("EGZONA_WEDDING_EMAIL_FROM_NAME") || "Dasma e Egzonës dhe Diellonit",
+        fromName: get("EGZONA_WEDDING_EMAIL_FROM_NAME") || "Dasma e Egzonës dhe Djellonit",
         to: to.recipients,
       };
     }
